@@ -1,0 +1,204 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-bg-overlay"></div>
+  <div class="container hero-container">
+    <div class="hero-content">
+      <span class="hero-badge">Available for freelance & full-time work</span>
+      <h1 class="hero-title">
+        Hi, I'm <span class="text-gradient">Sumit Verma</span> 👋
+      </h1>
+      <p class="hero-subtitle" style="font-weight: 600; font-size: 1.2rem; color: var(--accent-secondary); margin-bottom: 12px; font-family: var(--font-display);">
+        MERN Stack Developer | Java Developer | DSA Enthusiast | B.Tech CSE Student
+      </p>
+      <p class="hero-subtitle" style="margin-top: 0;">
+        I build modern web applications, solve coding problems, and create technology-driven solutions. Currently pursuing B.Tech in Computer Science Engineering under AKTU, Lucknow, while expanding my expertise in Full Stack Development, Java, and Data Structures & Algorithms.
+      </p>
+      <div class="hero-buttons">
+        <a href="/projects" class="btn btn-primary">
+          View Projects <i class="fa-solid fa-arrow-right btn-icon"></i>
+        </a>
+        <a href="/Sumit_Verma_Resume_.pdf" download class="btn btn-secondary">
+          Download Resume <i class="fa-solid fa-download btn-icon"></i>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-profile-img-wrapper" style="position: absolute; top: -30px; left: -30px; z-index: 10; width: 110px; height: 110px; border-radius: var(--radius-full); padding: 4px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); box-shadow: var(--shadow-lg);">
+        <img src="/images/sumit_verma.png" alt="Sumit Verma" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-full); border: 3px solid var(--bg-secondary);">
+      </div>
+      <div class="hero-circle-accent"></div>
+      <div class="hero-glass-card">
+        <div class="card-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="card-code">
+          <span class="code-line"><span class="c-keyword">const</span> developer = {</span>
+          <span class="code-line indent"><span class="c-property">name</span>: <span class="c-string">'Sumit Verma'</span>,</span>
+          <span class="code-line indent"><span class="c-property">role</span>: <span class="c-string">'MERN & Java Developer'</span>,</span>
+          <span class="code-line indent"><span class="c-property">education</span>: <span class="c-string">'B.Tech CSE (AKTU)'</span>,</span>
+          <span class="code-line indent"><span class="c-property">techStack</span>: [</span>
+          <span class="code-line double-indent"><span class="c-string">'React'</span>, <span class="c-string">'Node'</span>, <span class="c-string">'Express'</span>,</span>
+          <span class="code-line double-indent"><span class="c-string">'MongoDB'</span>, <span class="c-string">'Java'</span>, <span class="c-string">'DSA'</span></span>
+          <span class="code-line indent">],</span>
+          <span class="code-line indent"><span class="c-property">loves</span>: <span class="c-string">'Building Tech Solutions'</span></span>
+          <span class="code-line">};</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Preview Section -->
+<section class="about-preview container">
+  <div class="section-header">
+    <span class="section-tagline">My Background</span>
+    <h2 class="section-title">Who is Sumit Verma?</h2>
+  </div>
+  <div class="about-preview-grid">
+    <div class="about-preview-text">
+      <p>
+        I am a passionate Computer Science Engineering student pursuing my B.Tech degree under AKTU, Lucknow. As a MERN Stack Developer and Java Programmer, I have a strong interest in building scalable web applications and solving real-world problems.
+      </p>
+      <p>
+        I enjoy creating modern, responsive, and user-friendly web solutions while continuously expanding my technical expertise in Data Structures & Algorithms (DSA).
+      </p>
+      <a href="/about" class="btn btn-text">Read My Full Story <i class="fa-solid fa-chevron-right text-btn-icon"></i></a>
+    </div>
+    <div class="skills-preview-list">
+      <div class="skill-pill-card">
+        <i class="fa-solid fa-graduation-cap node-color"></i>
+        <span>B.Tech CSE (AKTU, Lucknow)</span>
+      </div>
+      <div class="skill-pill-card">
+        <i class="fa-solid fa-laptop-code db-color"></i>
+        <span>MERN Stack Developer</span>
+      </div>
+      <div class="skill-pill-card">
+        <i class="fa-brands fa-java js-color"></i>
+        <span>Java Developer</span>
+      </div>
+      <div class="skill-pill-card">
+        <i class="fa-solid fa-brain html-color"></i>
+        <span>DSA with Java</span>
+      </div>
+      <div class="skill-pill-card">
+        <i class="fa-solid fa-rocket css-color"></i>
+        <span>Secretary, Nova Club</span>
+      </div>
+      <div class="skill-pill-card">
+        <i class="fa-solid fa-globe auth-color"></i>
+        <span>Full Stack Web Dev</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="featured-projects container">
+  <div class="section-header">
+    <span class="section-tagline">Recent Creations</span>
+    <h2 class="section-title">Featured Projects</h2>
+  </div>
+  
+  <div class="projects-grid">
+    <% if (projects && projects.length > 0) { %>
+      <% projects.forEach(project => { %>
+        <article class="project-card">
+          <div class="project-img-wrapper">
+            <img src="<%= project.image %>" alt="<%= project.title %>" class="project-img" onerror="this.onerror=null; this.src='/images/project-placeholder.jpg';">
+            <div class="project-links-overlay">
+              <% if (project.githubLink) { %>
+                <a href="<%= project.githubLink %>" target="_blank" rel="noopener noreferrer" class="overlay-icon" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+              <% } %>
+              <% if (project.liveLink) { %>
+                <a href="<%= project.liveLink %>" target="_blank" rel="noopener noreferrer" class="overlay-icon" aria-label="Live Site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <% } %>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tech-tags">
+              <% project.technologies.slice(0, 3).forEach(tech => { %>
+                <span class="tech-tag"><%= tech %></span>
+              <% }) %>
+              <% if (project.technologies.length > 3) { %>
+                <span class="tech-tag">+<%= project.technologies.length - 3 %> more</span>
+              <% } %>
+            </div>
+            <h3 class="project-card-title"><%= project.title %></h3>
+            <p class="project-card-desc"><%= project.summary %></p>
+            <a href="/projects/<%= project._id %>" class="project-card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-code"></i>
+        <p>No projects found. Check back soon!</p>
+      </div>
+    <% } %>
+  </div>
+  
+  <div class="section-actions">
+    <a href="/projects" class="btn btn-secondary">See All Projects</a>
+  </div>
+</section>
+
+<!-- Latest Blog Section -->
+<section class="latest-blogs container">
+  <div class="section-header">
+    <span class="section-tagline">My Thoughts</span>
+    <h2 class="section-title">Latest Articles</h2>
+  </div>
+  
+  <div class="blogs-grid">
+    <% if (blogs && blogs.length > 0) { %>
+      <% blogs.forEach(blog => { %>
+        <article class="blog-card">
+          <div class="blog-img-wrapper">
+            <img src="<%= blog.image %>" alt="<%= blog.title %>" class="blog-img" onerror="this.onerror=null; this.src='/images/blog-placeholder.jpg';">
+          </div>
+          <div class="blog-info">
+            <div class="blog-meta">
+              <span class="blog-date"><%= new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+              <span class="blog-views"><i class="fa-regular fa-eye"></i> <%= blog.views || 0 %> views</span>
+            </div>
+            <h3 class="blog-card-title">
+              <a href="/blog/<%= blog.slug %>"><%= blog.title %></a>
+            </h3>
+            <p class="blog-card-desc"><%= blog.summary %></p>
+            <div class="blog-tags">
+              <% blog.tags.slice(0, 2).forEach(tag => { %>
+                <span class="blog-tag">#<%= tag %></span>
+              <% }) %>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-pen-nib"></i>
+        <p>No blog posts found. Check back soon!</p>
+      </div>
+    <% } %>
+  </div>
+  
+  <div class="section-actions">
+    <a href="/blog" class="btn btn-secondary">Read All Articles</a>
+  </div>
+</section>
+
+<!-- Call To Action -->
+<section class="cta-section">
+  <div class="cta-bg-overlay"></div>
+  <div class="container cta-container">
+    <h2 class="cta-title">Have a project in mind?</h2>
+    <p class="cta-desc">Let's work together to build something beautiful and functional. Whether you need a web app, a clean static website, or backend services, I'm ready to help.</p>
+    <a href="/contact" class="btn btn-primary">Start a Conversation <i class="fa-solid fa-paper-plane btn-icon"></i></a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

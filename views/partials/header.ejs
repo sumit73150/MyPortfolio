@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sumit Verma's Premium Professional Portfolio Website. Explore projects, read articles, and get in touch.">
+  <title><%= title %> | Sumit Verma - Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-accent">Sumit</span>.dev
+      </a>
+      
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="/" class="nav-link <%= path === 'home' ? 'active' : '' %>">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="/about" class="nav-link <%= path === 'about' ? 'active' : '' %>">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="/projects" class="nav-link <%= path === 'projects' ? 'active' : '' %>">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a href="/certificates" class="nav-link <%= path === 'certificates' ? 'active' : '' %>">Certificates</a>
+          </li>
+          <li class="nav-item">
+            <a href="/blog" class="nav-link <%= path === 'blog' ? 'active' : '' %>">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a href="/contact" class="nav-link <%= path === 'contact' ? 'active' : '' %>">Contact</a>
+          </li>
+          <% if (user) { %>
+            <li class="nav-item">
+              <a href="/admin" class="nav-btn admin-badge">Dashboard</a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle Switch -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+        
+        <!-- Mobile Menu Toggle Button -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages Alert Banner -->
+  <div class="alert-container">
+    <%- include('messages-flash') %>
+  </div>

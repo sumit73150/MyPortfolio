@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+
+<main class="certificates-page container">
+  <div class="page-header">
+    <span class="section-tagline">My Accomplishments</span>
+    <h1 class="page-title">Licenses & Certificates</h1>
+    <p class="page-subtitle">A showcase of verified professional certifications, course completions, and training achievements.</p>
+  </div>
+
+  <div class="certificates-grid">
+    <% if (certificates && certificates.length > 0) { %>
+      <% certificates.forEach(cert => { %>
+        <article class="certificate-card">
+          <div class="certificate-img-wrapper" onclick="openCertModal('<%= cert.image %>', '<%= cert.title %> by <%= cert.issuer %>')">
+            <img src="<%= cert.image %>" alt="<%= cert.title %>" class="certificate-img" onerror="this.onerror=null; this.src='/images/certificate-placeholder.jpg';">
+            <div class="certificate-zoom-overlay">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>View Certificate</span>
+            </div>
+          </div>
+          <div class="certificate-info">
+            <div class="certificate-badge">
+              <i class="fa-solid fa-award"></i>
+              <span><%= cert.issuer %></span>
+            </div>
+            <h3 class="certificate-card-title"><%= cert.title %></h3>
+            
+            <div class="certificate-meta">
+              <p class="meta-item"><i class="fa-regular fa-calendar"></i> Issued: <%= new Date(cert.issueDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></p>
+              <% if (cert.credentialId) { %>
+                <p class="meta-item credential-id"><i class="fa-solid fa-fingerprint"></i> ID: <span><%= cert.credentialId %></span></p>
+              <% } %>
+            </div>
+
+            <% if (cert.credentialUrl) { %>
+              <div class="certificate-footer">
+                <a href="<%= cert.credentialUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm certificate-verify-btn">
+                  <i class="fa-solid fa-circle-check"></i> Verify Credential
+                </a>
+              </div>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-award"></i>
+        <p>No certificates added yet. Check back soon!</p>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Lightbox Modal for Certificate Previews -->
+  <div id="cert-lightbox" class="cert-modal" onclick="closeCertModal()">
+    <button class="cert-modal-close" onclick="closeCertModal()" aria-label="Close Preview">&times;</button>
+    <div class="cert-modal-content-wrapper" onclick="event.stopPropagation()">
+      <img id="cert-modal-img" src="" alt="Certificate Preview">
+      <h3 id="cert-modal-caption"></h3>
+    </div>
+  </div>
+</main>
+
+<script>
+  function openCertModal(imgSrc, captionText) {
+    const modal = document.getElementById('cert-lightbox');
+    const modalImg = document.getElementById('cert-modal-img');
+    const modalCaption = document.getElementById('cert-modal-caption');
+    
+    modalImg.src = imgSrc;
+    modalCaption.textContent = captionText;
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden'; // Disable page scrolling
+  }
+
+  function closeCertModal() {
+    const modal = document.getElementById('cert-lightbox');
+    modal.classList.remove('show');
+    document.body.style.overflow = ''; // Restore page scrolling
+  }
+
+  // Close modal on Escape key press
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeCertModal();
+    }
+  });
+</script>
+
+<%- include('partials/footer') %>

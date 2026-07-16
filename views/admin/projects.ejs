@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+
+<link rel="stylesheet" href="/css/admin.css">
+
+<main class="admin-page-container container">
+  <!-- Sidebar Navigation -->
+  <%- include('../partials/admin-nav') %>
+
+  <!-- Main Projects List -->
+  <section class="admin-main-content">
+    <div class="admin-content-header actions-header">
+      <div>
+        <h1 class="admin-page-title">Manage Projects</h1>
+        <p class="admin-page-subtitle">Add, edit, or delete projects in your portfolio listing.</p>
+      </div>
+      <a href="/admin/projects/new" class="btn btn-primary">
+        <i class="fa-solid fa-plus btn-icon"></i> Add New Project
+      </a>
+    </div>
+
+    <div class="admin-table-wrapper">
+      <% if (projects && projects.length > 0) { %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">Thumbnail</th>
+              <th scope="col">Title</th>
+              <th scope="col">Technologies</th>
+              <th scope="col">Featured</th>
+              <th scope="col">Created Date</th>
+              <th scope="col" class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% projects.forEach(project => { %>
+              <tr id="project-row-<%= project._id %>">
+                <td>
+                  <img src="<%= project.image %>" alt="" class="table-thumbnail" onerror="this.src='/images/project-placeholder.jpg';">
+                </td>
+                <td class="font-bold"><%= project.title %></td>
+                <td>
+                  <div class="table-tags">
+                    <% project.technologies.slice(0, 3).forEach(tech => { %>
+                      <span class="table-tag-pill"><%= tech %></span>
+                    <% }) %>
+                    <% if (project.technologies.length > 3) { %>
+                      <span class="table-tag-pill more">+<%= project.technologies.length - 3 %></span>
+                    <% } %>
+                  </div>
+                </td>
+                <td>
+                  <% if (project.featured) { %>
+                    <span class="badge badge-success"><i class="fa-solid fa-star"></i> Featured</span>
+                  <% } else { %>
+                    <span class="badge badge-neutral">Standard</span>
+                  <% } %>
+                </td>
+                <td class="text-muted"><%= new Date(project.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+                <td class="text-right table-actions">
+                  <a href="/projects/<%= project._id %>" target="_blank" class="action-btn view" title="View Public Page"><i class="fa-regular fa-eye"></i></a>
+                  <a href="/admin/projects/<%= project._id %>/edit" class="action-btn edit" title="Edit Project"><i class="fa-regular fa-pen-to-square"></i></a>
+                  <button onclick="deleteProject('<%= project._id %>')" class="action-btn delete" title="Delete Project"><i class="fa-regular fa-trash-can"></i></button>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <div class="empty-table-state">
+          <i class="fa-solid fa-code"></i>
+          <p>No projects found in the database. Create a new one to showcase your work!</p>
+          <a href="/admin/projects/new" class="btn btn-primary btn-sm">Add New Project</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<script src="/js/admin.js"></script>
+
+<%- include('../partials/footer') %>

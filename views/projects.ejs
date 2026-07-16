@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<main class="projects-page container">
+  <div class="page-header">
+    <span class="section-tagline">My Creations</span>
+    <h1 class="page-title">Portfolio Projects</h1>
+    <p class="page-subtitle">A collection of web applications, backend services, and design projects I've built.</p>
+  </div>
+
+  <!-- Client-side filter categories -->
+  <% if (uniqueTech && uniqueTech.length > 0) { %>
+    <div class="filter-container">
+      <span class="filter-label">Filter by technology:</span>
+      <div class="filter-tags" id="filter-tags">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <% uniqueTech.forEach(tech => { %>
+          <button class="filter-btn" data-filter="<%= tech.toLowerCase() %>"><%= tech %></button>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+
+  <div class="projects-grid" id="projects-grid">
+    <% if (projects && projects.length > 0) { %>
+      <% projects.forEach(project => { %>
+        <!-- We encode technologies in data-tech attribute as lowercased, comma-separated values for client-side filtering -->
+        <article class="project-card" data-tech="<%= project.technologies.map(t => t.toLowerCase()).join(',') %>">
+          <div class="project-img-wrapper">
+            <img src="<%= project.image %>" alt="<%= project.title %>" class="project-img" onerror="this.onerror=null; this.src='/images/project-placeholder.jpg';">
+            <div class="project-links-overlay">
+              <% if (project.githubLink) { %>
+                <a href="<%= project.githubLink %>" target="_blank" rel="noopener noreferrer" class="overlay-icon" aria-label="GitHub Repository"><i class="fa-brands fa-github"></i></a>
+              <% } %>
+              <% if (project.liveLink) { %>
+                <a href="<%= project.liveLink %>" target="_blank" rel="noopener noreferrer" class="overlay-icon" aria-label="Live Site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <% } %>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tech-tags">
+              <% project.technologies.forEach(tech => { %>
+                <span class="tech-tag"><%= tech %></span>
+              <% }) %>
+            </div>
+            <h3 class="project-card-title"><%= project.title %></h3>
+            <p class="project-card-desc"><%= project.summary %></p>
+            <div class="project-footer">
+              <a href="/projects/<%= project._id %>" class="project-card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+              <% if (project.featured) { %>
+                <span class="featured-badge"><i class="fa-solid fa-star"></i> Featured</span>
+              <% } %>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state">
+        <i class="fa-solid fa-code"></i>
+        <p>No projects found. Check back later!</p>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

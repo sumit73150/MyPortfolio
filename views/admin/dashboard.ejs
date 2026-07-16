@@ -1,0 +1,121 @@
+<%- include('../partials/header') %>
+
+<link rel="stylesheet" href="/css/admin.css">
+
+<main class="admin-page-container container">
+  <!-- Sidebar Navigation -->
+  <%- include('../partials/admin-nav') %>
+
+  <!-- Main Content Dashboard -->
+  <section class="admin-main-content">
+    <div class="admin-content-header">
+      <h1 class="admin-page-title">Dashboard Overview</h1>
+      <p class="admin-page-subtitle">Welcome back, <%= user.name %>! Here is what's happening on your portfolio.</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="admin-stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="stat-info">
+          <h3><%= stats.projects %></h3>
+          <p>Total Projects</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-pen-nib"></i></div>
+        <div class="stat-info">
+          <h3><%= stats.blogs %></h3>
+          <p>Blog Posts</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+        <div class="stat-info">
+          <h3><%= stats.certificates %></h3>
+          <p>Certificates</p>
+        </div>
+      </div>
+
+      <div class="stat-card <%= stats.unreadMessages > 0 ? 'alert-stat' : '' %>">
+        <div class="stat-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="stat-info">
+          <h3><%= stats.messages %></h3>
+          <p>Total Messages</p>
+        </div>
+        <% if (stats.unreadMessages > 0) { %>
+          <span class="unread-badge-pulse"><%= stats.unreadMessages %> New</span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="dashboard-details-grid">
+      <!-- Recent Messages Panel -->
+      <div class="dashboard-panel">
+        <div class="panel-header">
+          <h2>Recent Messages</h2>
+          <a href="/admin/messages" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+        <div class="panel-body">
+          <% if (recentMessages && recentMessages.length > 0) { %>
+            <ul class="recent-messages-list">
+              <% recentMessages.forEach(msg => { %>
+                <li class="recent-message-item <%= msg.read ? 'read' : 'unread' %>">
+                  <div class="msg-meta">
+                    <span class="msg-sender"><%= msg.name %></span>
+                    <span class="msg-date"><%= new Date(msg.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %></span>
+                  </div>
+                  <h4 class="msg-subject"><%= msg.subject %></h4>
+                  <p class="msg-body"><%= msg.message.slice(0, 100) %><%= msg.message.length > 100 ? '...' : '' %></p>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <div class="panel-empty-state">
+              <i class="fa-solid fa-envelope-open"></i>
+              <p>No messages received yet.</p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Quick Projects Actions Panel -->
+      <div class="dashboard-panel">
+        <div class="panel-header">
+          <h2>Recent Projects</h2>
+          <a href="/admin/projects/new" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add New</a>
+        </div>
+        <div class="panel-body">
+          <% if (recentProjects && recentProjects.length > 0) { %>
+            <ul class="recent-projects-list">
+              <% recentProjects.forEach(proj => { %>
+                <li class="recent-project-item">
+                  <div class="proj-thumb">
+                    <img src="<%= proj.image %>" alt="" onerror="this.src='/images/project-placeholder.jpg';">
+                  </div>
+                  <div class="proj-meta">
+                    <h4><%= proj.title %></h4>
+                    <span class="proj-techs"><%= proj.technologies.slice(0, 3).join(', ') %></span>
+                  </div>
+                  <div class="proj-actions">
+                    <a href="/admin/projects/<%= proj._id %>/edit" class="action-btn-edit" aria-label="Edit"><i class="fa-regular fa-pen-to-square"></i></a>
+                  </div>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <div class="panel-empty-state">
+              <i class="fa-solid fa-folder-open"></i>
+              <p>No projects created yet.</p>
+              <a href="/admin/projects/new" class="btn btn-secondary btn-sm">Create First Project</a>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

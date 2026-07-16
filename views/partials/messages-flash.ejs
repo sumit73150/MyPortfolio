@@ -1,0 +1,23 @@
+<% if (success_msg && success_msg.length > 0) { %>
+  <div class="alert alert-success">
+    <div class="alert-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <div class="alert-content"><%= success_msg %></div>
+    <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+<% } %>
+
+<% if (error_msg && error_msg.length > 0) { %>
+  <div class="alert alert-danger">
+    <div class="alert-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+    <div class="alert-content"><%= error_msg %></div>
+    <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+  <div class="alert alert-danger">
+    <div class="alert-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+    <div class="alert-content"><%= error %></div>
+    <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+<% } %>

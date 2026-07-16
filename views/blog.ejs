@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+
+<main class="blog-page container">
+  <div class="page-header">
+    <span class="section-tagline">My Writings</span>
+    <h1 class="page-title">Articles & Insights</h1>
+    <p class="page-subtitle">I write about software engineering, frontend styling, backend scaling, and other tech ideas.</p>
+  </div>
+
+  <div class="blog-layout-grid">
+    <!-- Main Articles Section -->
+    <section class="blog-main-content">
+      <% if (selectedTag) { %>
+        <div class="active-filter-banner">
+          <span>Showing articles tagged as: <strong class="filter-highlight">#<%= selectedTag %></strong></span>
+          <a href="/blog" class="clear-filter-btn"><i class="fa-solid fa-xmark"></i> Clear filter</a>
+        </div>
+      <% } %>
+
+      <div class="blogs-grid">
+        <% if (blogs && blogs.length > 0) { %>
+          <% blogs.forEach(blog => { %>
+            <article class="blog-card">
+              <div class="blog-img-wrapper">
+                <img src="<%= blog.image %>" alt="<%= blog.title %>" class="blog-img" onerror="this.onerror=null; this.src='/images/blog-placeholder.jpg';">
+              </div>
+              <div class="blog-info">
+                <div class="blog-meta">
+                  <span class="blog-date"><%= new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+                  <span class="blog-views"><i class="fa-regular fa-eye"></i> <%= blog.views || 0 %> views</span>
+                </div>
+                <h3 class="blog-card-title">
+                  <a href="/blog/<%= blog.slug %>"><%= blog.title %></a>
+                </h3>
+                <p class="blog-card-desc"><%= blog.summary %></p>
+                <div class="blog-tags">
+                  <% blog.tags.forEach(tag => { %>
+                    <a href="/blog?tag=<%= tag %>" class="blog-tag <%= selectedTag === tag ? 'active' : '' %>">#<%= tag %></a>
+                  <% }) %>
+                </div>
+              </div>
+            </article>
+          <% }) %>
+        <% } else { %>
+          <div class="empty-state">
+            <i class="fa-solid fa-pen-nib"></i>
+            <p>No blog posts found under this criteria.</p>
+            <a href="/blog" class="btn btn-secondary">View All Posts</a>
+          </div>
+        <% } %>
+      </div>
+    </section>
+
+    <!-- Sidebar Section -->
+    <aside class="blog-sidebar">
+      <div class="sidebar-widget">
+        <h3 class="widget-title">Tags Cloud</h3>
+        <% if (uniqueTags && uniqueTags.length > 0) { %>
+          <div class="sidebar-tags">
+            <a href="/blog" class="tag-cloud-item <%= !selectedTag ? 'active' : '' %>">All Posts</a>
+            <% uniqueTags.forEach(tag => { %>
+              <a href="/blog?tag=<%= tag %>" class="tag-cloud-item <%= selectedTag === tag ? 'active' : '' %>">
+                #<%= tag %>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p class="sidebar-empty">No tags found.</p>
+        <% } %>
+      </div>
+      
+      <div class="sidebar-widget newsletter-widget">
+        <h3 class="widget-title">Newsletter</h3>
+        <p>Subscribe to get my latest articles directly in your inbox.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing! (Mock submission)');">
+          <input type="email" placeholder="Your Email Address" required class="form-control">
+          <button type="submit" class="btn btn-primary btn-block">Subscribe</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

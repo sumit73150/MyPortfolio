@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <rect width="800" height="500" fill="#1e293b"/>
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <circle cx="400" cy="220" r="70" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <path d="M380 250 L420 250 M390 180 L420 200 L380 230 Z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round"/>
+  <text x="400" y="340" fill="#94a3b8" font-family="'Outfit', sans-serif" font-size="24" font-weight="600" text-anchor="middle">Tech Publication</text>
+  <text x="400" y="375" fill="#64748b" font-family="'Inter', sans-serif" font-size="16" text-anchor="middle">Article cover loading...</text>
+</svg>

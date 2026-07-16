@@ -1,0 +1,72 @@
+<%- include('../partials/header') %>
+
+<link rel="stylesheet" href="/css/admin.css">
+
+<main class="admin-page-container container">
+  <!-- Sidebar Navigation -->
+  <%- include('../partials/admin-nav') %>
+
+  <!-- Main Certificates List -->
+  <section class="admin-main-content">
+    <div class="admin-content-header actions-header">
+      <div>
+        <h1 class="admin-page-title">Manage Certificates</h1>
+        <p class="admin-page-subtitle">Add, edit, or delete certificates in your portfolio listing.</p>
+      </div>
+      <a href="/admin/certificates/new" class="btn btn-primary">
+        <i class="fa-solid fa-plus btn-icon"></i> Add New Certificate
+      </a>
+    </div>
+
+    <div class="admin-table-wrapper">
+      <% if (certificates && certificates.length > 0) { %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">Thumbnail</th>
+              <th scope="col">Title</th>
+              <th scope="col">Issuer</th>
+              <th scope="col">Issue Date</th>
+              <th scope="col">Credential ID</th>
+              <th scope="col" class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% certificates.forEach(certificate => { %>
+              <tr id="certificate-row-<%= certificate._id %>">
+                <td>
+                  <img src="<%= certificate.image %>" alt="" class="table-thumbnail" onerror="this.src='/images/certificate-placeholder.jpg';">
+                </td>
+                <td class="font-bold"><%= certificate.title %></td>
+                <td><%= certificate.issuer %></td>
+                <td class="text-muted">
+                  <%= new Date(certificate.issueDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) %>
+                </td>
+                <td>
+                  <%= certificate.credentialId || 'N/A' %>
+                </td>
+                <td class="text-right table-actions">
+                  <% if (certificate.credentialUrl) { %>
+                    <a href="<%= certificate.credentialUrl %>" target="_blank" class="action-btn view" title="Verify Credential Link"><i class="fa-solid fa-up-right-from-square"></i></a>
+                  <% } %>
+                  <a href="/admin/certificates/<%= certificate._id %>/edit" class="action-btn edit" title="Edit Certificate"><i class="fa-regular fa-pen-to-square"></i></a>
+                  <button onclick="deleteCertificate('<%= certificate._id %>')" class="action-btn delete" title="Delete Certificate"><i class="fa-regular fa-trash-can"></i></button>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <div class="empty-table-state">
+          <i class="fa-solid fa-award"></i>
+          <p>No certificates found in the database. Add your achievements to showcase them on the public site!</p>
+          <a href="/admin/certificates/new" class="btn btn-primary btn-sm">Add New Certificate</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<script src="/js/admin.js"></script>
+
+<%- include('../partials/footer') %>

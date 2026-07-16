@@ -1,0 +1,106 @@
+<%- include('../partials/header') %>
+
+<link rel="stylesheet" href="/css/admin.css">
+
+<main class="admin-page-container container">
+  <!-- Sidebar Navigation -->
+  <%- include('../partials/admin-nav') %>
+
+  <!-- Form Content -->
+  <section class="admin-main-content">
+    <div class="admin-content-header">
+      <a href="/admin/projects" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Projects</a>
+      <h1 class="admin-page-title"><%= title %></h1>
+      <p class="admin-page-subtitle">Fill in the fields below to <%= isEditing ? 'update the' : 'create a new' %> portfolio project.</p>
+    </div>
+
+    <div class="admin-form-card">
+      <form action="/admin/projects/<%= isEditing ? project._id + '?_method=PUT' : '' %>" method="POST" enctype="multipart/form-data" class="admin-crud-form">
+        
+        <div class="form-group">
+          <label for="title">Project Title <span class="required">*</span></label>
+          <input type="text" id="title" name="title" required value="<%= project.title || '' %>" placeholder="E-commerce API Gateway" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="summary">Short Summary <span class="required">*</span></label>
+          <input type="text" id="summary" name="summary" required value="<%= project.summary || '' %>" placeholder="A microservice gateway handling payments, routing, and user logging." class="form-control">
+          <small class="form-hint">Brief description that appears on portfolio cards (max 150 chars).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Full Project Details / Description <span class="required">*</span></label>
+          <textarea id="description" name="description" rows="10" required placeholder="Detailed outline of what you built, technical challenges faced, and architectural patterns used..." class="form-control"><%= project.description || '' %></textarea>
+          <small class="form-hint">Markdown/paragraphs supported. Separate paragraphs with double enter.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="technologies">Technologies / Skills (Comma Separated) <span class="required">*</span></label>
+          <input type="text" id="technologies" name="technologies" required value="<%= project.technologies ? project.technologies.join(', ') : '' %>" placeholder="Node.js, Express, MongoDB, Redis, JWT" class="form-control">
+          <small class="form-hint">List technologies separated by commas.</small>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="githubLink">GitHub Repository Link</label>
+            <input type="url" id="githubLink" name="githubLink" value="<%= project.githubLink || '' %>" placeholder="https://github.com/username/project" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="liveLink">Live Demo Link</label>
+            <input type="url" id="liveLink" name="liveLink" value="<%= project.liveLink || '' %>" placeholder="https://project-demo.com" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group img-upload-group">
+          <label>Project Thumbnail / Cover Image</label>
+          
+          <div class="img-preview-container">
+            <% if (project.image) { %>
+              <div class="current-img-preview">
+                <p>Current Image:</p>
+                <img src="<%= project.image %>" alt="Current image preview" class="form-thumb-preview" onerror="this.src='/images/project-placeholder.jpg';">
+              </div>
+            <% } %>
+          </div>
+
+          <div class="upload-options-grid">
+            <div class="upload-option">
+              <label for="imageFile" class="file-input-label">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image File
+              </label>
+              <input type="file" id="imageFile" name="imageFile" class="form-control-file" accept="image/*">
+              <small class="form-hint">JPG, PNG, WebP up to 5MB.</small>
+            </div>
+            
+            <div class="upload-or-divider">OR</div>
+
+            <div class="upload-option">
+              <label for="imageUrl">Enter Direct Image URL</label>
+              <input type="url" id="imageUrl" name="imageUrl" value="<%= project.image && !project.image.startsWith('/uploads/') ? project.image : '' %>" placeholder="https://images.unsplash.com/photo-..." class="form-control">
+              <small class="form-hint">Paste Unsplash, GitHub asset, or custom URL.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group-checkbox">
+          <input type="checkbox" id="featured" name="featured" <%= project.featured ? 'checked' : '' %> class="form-checkbox">
+          <label for="featured">
+            <strong>Feature this project</strong> 
+            <span>(Displays this project on the homepage slider/cards)</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-circle-check"></i> <%= isEditing ? 'Save Changes' : 'Create Project' %>
+          </button>
+          <a href="/admin/projects" class="btn btn-secondary">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

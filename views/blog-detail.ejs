@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<article class="blog-detail-page container">
+  <div class="detail-header">
+    <a href="/blog" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Blog</a>
+    
+    <div class="blog-meta-detail">
+      <span class="detail-date"><i class="fa-regular fa-calendar"></i> <%= new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></span>
+      <span class="detail-views"><i class="fa-regular fa-eye"></i> <%= blog.views || 0 %> Views</span>
+    </div>
+
+    <h1 class="blog-detail-title"><%= blog.title %></h1>
+    
+    <div class="blog-detail-tags">
+      <% blog.tags.forEach(tag => { %>
+        <a href="/blog?tag=<%= tag %>" class="detail-tag">#<%= tag %></a>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="blog-detail-banner">
+    <img src="<%= blog.image %>" alt="<%= blog.title %>" class="detail-banner-img" onerror="this.onerror=null; this.src='/images/blog-placeholder.jpg';">
+  </div>
+
+  <div class="blog-detail-content">
+    <div class="blog-body-text">
+      <!-- Handles standard markdown formatting or paragraph linebreaks -->
+      <%- blog.content.replace(/\r\n\r\n/g, '</p><p>').replace(/\n\n/g, '</p><p>').replace(/\r\n/g, '<br>').replace(/\n/g, '<br>') %>
+    </div>
+  </div>
+  
+  <div class="blog-detail-footer">
+    <div class="author-card">
+      <div class="author-avatar"><i class="fa-solid fa-user-tie"></i></div>
+      <div class="author-info">
+        <h4>Written by Sumit</h4>
+        <p>Full-Stack Engineer interested in web architecture, performance optimization, and premium UI designs.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

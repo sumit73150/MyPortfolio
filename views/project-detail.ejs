@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<main class="project-detail-page container">
+  <div class="detail-header">
+    <a href="/projects" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Projects</a>
+    <h1 class="project-detail-title"><%= project.title %></h1>
+    <div class="project-detail-meta">
+      <div class="detail-tech-list">
+        <% project.technologies.forEach(tech => { %>
+          <span class="tech-tag large"><%= tech %></span>
+        <% }) %>
+      </div>
+      <% if (project.featured) { %>
+        <span class="featured-badge large"><i class="fa-solid fa-star"></i> Featured Project</span>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="project-detail-grid">
+    <div class="project-detail-media">
+      <img src="<%= project.image %>" alt="<%= project.title %>" class="detail-img" onerror="this.onerror=null; this.src='/images/project-placeholder.jpg';">
+    </div>
+    
+    <div class="project-detail-content">
+      <div class="content-section">
+        <h3>Overview</h3>
+        <p class="project-summary-text"><%= project.summary %></p>
+      </div>
+
+      <div class="content-section">
+        <h3>Description & Development Details</h3>
+        <!-- Description contains paragraph structures. Let's replace double newlines with paragraphs or use pre-wrap -->
+        <div class="project-full-description">
+          <%- project.description.replace(/\r\n\r\n/g, '</p><p>').replace(/\n\n/g, '</p><p>').replace(/\r\n/g, '<br>').replace(/\n/g, '<br>') %>
+        </div>
+      </div>
+
+      <div class="content-section project-detail-links">
+        <% if (project.githubLink) { %>
+          <a href="<%= project.githubLink %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fa-brands fa-github btn-icon"></i> View GitHub Repo
+          </a>
+        <% } %>
+        <% if (project.liveLink) { %>
+          <a href="<%= project.liveLink %>" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <i class="fa-solid fa-earth-americas btn-icon"></i> Visit Live Demo
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

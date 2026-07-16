@@ -1,0 +1,52 @@
+<div class="admin-sidebar">
+  <div class="sidebar-header">
+    <div class="admin-avatar">
+      <i class="fa-solid fa-user-gear"></i>
+    </div>
+    <div class="admin-user-info">
+      <span class="admin-name"><%= user ? user.name : 'Administrator' %></span>
+      <span class="admin-role">Owner / Developer</span>
+    </div>
+  </div>
+
+  <ul class="sidebar-menu">
+    <li>
+      <a href="/admin" class="sidebar-link <%= path === 'dashboard' ? 'active' : '' %>">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+      </a>
+    </li>
+    <li>
+      <a href="/admin/projects" class="sidebar-link <%= path === 'projects' ? 'active' : '' %>">
+        <i class="fa-solid fa-code"></i> Manage Projects
+      </a>
+    </li>
+    <li>
+      <a href="/admin/certificates" class="sidebar-link <%= path === 'certificates' ? 'active' : '' %>">
+        <i class="fa-solid fa-award"></i> Manage Certificates
+      </a>
+    </li>
+    <li>
+      <a href="/admin/blog" class="sidebar-link <%= path === 'blog' ? 'active' : '' %>">
+        <i class="fa-solid fa-pen-nib"></i> Manage Blog
+      </a>
+    </li>
+    <li>
+      <a href="/admin/messages" class="sidebar-link <%= path === 'messages' ? 'active' : '' %>">
+        <i class="fa-solid fa-envelope"></i> Messages
+      </a>
+    </li>
+    <li class="menu-divider"></li>
+    <li>
+      <a href="/" class="sidebar-link external">
+        <i class="fa-solid fa-earth-americas"></i> Public Website
+      </a>
+    </li>
+    <li>
+      <form action="/logout" method="POST" id="logout-form" class="logout-form-sidebar">
+        <button type="submit" class="sidebar-logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </form>
+    </li>
+  </ul>
+</div>

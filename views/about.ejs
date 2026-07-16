@@ -1,0 +1,127 @@
+<%- include('partials/header') %>
+
+<main class="about-page container">
+  <!-- Profile & Intro -->
+  <section class="about-intro">
+    <div class="about-avatar-wrapper">
+      <div class="avatar-ring"></div>
+      <div class="avatar-placeholder" style="overflow: hidden; padding: 0;">
+        <img src="/images/sumit_verma.jpg" alt="Sumit Verma" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-full);">
+      </div>
+    </div>
+    <div class="about-bio">
+      <span class="section-tagline">My Story</span>
+      <h1 class="about-title">About Sumit Verma</h1>
+      <p class="bio-text">
+        I am a passionate Computer Science Engineering student pursuing my B.Tech degree under AKTU (Dr. A.P.J. Abdul Kalam Technical University), Lucknow. I am a MERN Stack Developer with a strong interest in building scalable web applications and solving real-world problems through technology.
+      </p>
+      <p class="bio-text">
+        My technical expertise includes MongoDB, Express.js, React.js, Node.js, Java, Data Structures & Algorithms (DSA), HTML, CSS, JavaScript, SQL, and Git/GitHub. I enjoy creating modern, responsive, and user-friendly web applications while continuously improving my problem-solving and software development skills.
+      </p>
+      <p class="bio-text">
+        Apart from development, I am actively involved in technical communities and currently serve as the Secretary of Nova Club. I enjoy collaborating with teams, participating in coding challenges, exploring emerging technologies, and working on innovative ideas that can create a positive impact.
+      </p>
+      <div class="about-personal-details">
+        <div class="detail-item"><strong>Location:</strong> Delhi, India</div>
+        <div class="detail-item"><strong>Email:</strong> <a href="mailto:sumitverma73150@gmail.com">sumitverma73150@gmail.com</a></div>
+        <div class="detail-item"><strong>Phone:</strong> <a href="tel:+919759912093">+91 97599 12093</a></div>
+        <div class="detail-item"><strong>Status:</strong> Open to opportunities</div>
+      </div>
+      <div style="margin-top: 24px;">
+        <a href="/Sumit_Verma_Resume.pdf" download class="btn btn-primary">
+          Download Resume <i class="fa-solid fa-download btn-icon"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Breakdown -->
+  <section class="skills-section">
+    <div class="section-header">
+      <span class="section-tagline">Expertise</span>
+      <h2 class="section-title">Skills & Technologies</h2>
+    </div>
+    <div class="skills-categories-grid">
+      <div class="skills-category-card">
+        <div class="category-icon"><i class="fa-solid fa-server"></i></div>
+        <h3>Languages & DSA</h3>
+        <ul class="skills-list">
+          <li>Java (OOPs)</li>
+          <li>Data Structures (DSA)</li>
+          <li>Algorithms</li>
+          <li>Problem Solving</li>
+          <li>SQL Programming</li>
+        </ul>
+      </div>
+
+      <div class="skills-category-card">
+        <div class="category-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>MERN & Frontend</h3>
+        <ul class="skills-list">
+          <li>React.js</li>
+          <li>Node.js (Express.js)</li>
+          <li>JavaScript (ES6+)</li>
+          <li>HTML5 & CSS3</li>
+          <li>Responsive UI/UX</li>
+        </ul>
+      </div>
+
+      <div class="skills-category-card">
+        <div class="category-icon"><i class="fa-solid fa-database"></i></div>
+        <h3>Databases & Tools</h3>
+        <ul class="skills-list">
+          <li>MongoDB & Mongoose</li>
+          <li>SQL / Relational DBs</li>
+          <li>Git & GitHub</li>
+          <li>REST APIs & Postman</li>
+          <li>Package Managers (npm)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Timeline -->
+  <section class="timeline-section">
+    <div class="section-header">
+      <span class="section-tagline">My Journey</span>
+      <h2 class="section-title">Timeline</h2>
+    </div>
+    
+    <div class="timeline">
+      <!-- Item 1 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024 - Present</div>
+        <div class="timeline-content">
+          <h3>Secretary</h3>
+          <h4 class="timeline-subtitle">Nova Tech Club</h4>
+          <p>Actively leading technical communities, organizing workshops and coding events, promoting collaboration, and managing project showcase portals.</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2023 - Present</div>
+        <div class="timeline-content">
+          <h3>Full Stack & Java Developer</h3>
+          <h4 class="timeline-subtitle">Personal & Academic Projects</h4>
+          <p>Designed and built various web applications including a Pinterest Clone, Hostel Management System, and Nova Club portal. Solidified expertise in MERN stack, database integration, and UI/UX design.</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2022 - Present</div>
+        <div class="timeline-content">
+          <h3>Bachelor of Technology (B.Tech)</h3>
+          <h4 class="timeline-subtitle">Computer Science Engineering (AKTU, Lucknow)</h4>
+          <p>Pursuing undergraduate degree under AKTU. Building strong foundations in Data Structures and Algorithms (DSA), OOPs with Java, Database Management Systems (DBMS), and Software Engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

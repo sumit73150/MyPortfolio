@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+
+<link rel="stylesheet" href="/css/admin.css">
+
+<main class="admin-page-container container">
+  <!-- Sidebar Navigation -->
+  <%- include('../partials/admin-nav') %>
+
+  <!-- Main Blogs List -->
+  <section class="admin-main-content">
+    <div class="admin-content-header actions-header">
+      <div>
+        <h1 class="admin-page-title">Manage Blog Posts</h1>
+        <p class="admin-page-subtitle">Publish, edit, or delete articles and updates on your website.</p>
+      </div>
+      <a href="/admin/blog/new" class="btn btn-primary">
+        <i class="fa-solid fa-plus btn-icon"></i> Write New Post
+      </a>
+    </div>
+
+    <div class="admin-table-wrapper">
+      <% if (blogs && blogs.length > 0) { %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">Cover</th>
+              <th scope="col">Title</th>
+              <th scope="col">Tags</th>
+              <th scope="col">Views</th>
+              <th scope="col">Published Date</th>
+              <th scope="col" class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% blogs.forEach(blog => { %>
+              <tr id="blog-row-<%= blog._id %>">
+                <td>
+                  <img src="<%= blog.image %>" alt="" class="table-thumbnail" onerror="this.src='/images/blog-placeholder.jpg';">
+                </td>
+                <td class="font-bold">
+                  <a href="/blog/<%= blog.slug %>" target="_blank" class="table-link-title"><%= blog.title %></a>
+                </td>
+                <td>
+                  <div class="table-tags">
+                    <% blog.tags.forEach(tag => { %>
+                      <span class="table-tag-pill tag-blue">#<%= tag %></span>
+                    <% }) %>
+                  </div>
+                </td>
+                <td>
+                  <span class="views-counter-badge"><i class="fa-regular fa-eye"></i> <%= blog.views || 0 %></span>
+                </td>
+                <td class="text-muted"><%= new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+                <td class="text-right table-actions">
+                  <a href="/blog/<%= blog.slug %>" target="_blank" class="action-btn view" title="View Article"><i class="fa-regular fa-eye"></i></a>
+                  <a href="/admin/blog/<%= blog._id %>/edit" class="action-btn edit" title="Edit Article"><i class="fa-regular fa-pen-to-square"></i></a>
+                  <button onclick="deleteBlog('<%= blog._id %>')" class="action-btn delete" title="Delete Article"><i class="fa-regular fa-trash-can"></i></button>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <div class="empty-table-state">
+          <i class="fa-solid fa-pen-nib"></i>
+          <p>No blog posts found. Share your first tech experience today!</p>
+          <a href="/admin/blog/new" class="btn btn-primary btn-sm">Write Blog Post</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<script src="/js/admin.js"></script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,99 @@
+<%- include('../partials/header') %>
+
+<link rel="stylesheet" href="/css/admin.css">
+
+<% 
+  let formattedDate = '';
+  if (isEditing && certificate.issueDate) {
+    formattedDate = new Date(certificate.issueDate).toISOString().split('T')[0];
+  }
+%>
+
+<main class="admin-page-container container">
+  <!-- Sidebar Navigation -->
+  <%- include('../partials/admin-nav') %>
+
+  <!-- Form Content -->
+  <section class="admin-main-content">
+    <div class="admin-content-header">
+      <a href="/admin/certificates" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Certificates</a>
+      <h1 class="admin-page-title"><%= title %></h1>
+      <p class="admin-page-subtitle">Fill in the fields below to <%= isEditing ? 'update the' : 'create a new' %> certificate record.</p>
+    </div>
+
+    <div class="admin-form-card">
+      <form action="/admin/certificates/<%= isEditing ? certificate._id + '?_method=PUT' : '' %>" method="POST" enctype="multipart/form-data" class="admin-crud-form">
+        
+        <div class="form-group">
+          <label for="title">Certificate Title <span class="required">*</span></label>
+          <input type="text" id="title" name="title" required value="<%= certificate.title || '' %>" placeholder="Certified Kubernetes Administrator (CKA)" class="form-control">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="issuer">Issuer / Institution <span class="required">*</span></label>
+            <input type="text" id="issuer" name="issuer" required value="<%= certificate.issuer || '' %>" placeholder="The Linux Foundation" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="issueDate">Issue Date <span class="required">*</span></label>
+            <input type="date" id="issueDate" name="issueDate" required value="<%= formattedDate %>" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="credentialId">Credential ID</label>
+            <input type="text" id="credentialId" name="credentialId" value="<%= certificate.credentialId || '' %>" placeholder="LF-abc123xyz" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="credentialUrl">Credential URL (Verification Link)</label>
+            <input type="url" id="credentialUrl" name="credentialUrl" value="<%= certificate.credentialUrl || '' %>" placeholder="https://credly.com/earner/earned/..." class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group img-upload-group">
+          <label>Certificate Image / Document View</label>
+          
+          <div class="img-preview-container">
+            <% if (certificate.image) { %>
+              <div class="current-img-preview">
+                <p>Current Certificate Preview:</p>
+                <img src="<%= certificate.image %>" alt="Current certificate image preview" class="form-thumb-preview" onerror="this.src='/images/certificate-placeholder.jpg';">
+              </div>
+            <% } %>
+          </div>
+
+          <div class="upload-options-grid">
+            <div class="upload-option">
+              <label for="imageFile" class="file-input-label">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Certificate Image
+              </label>
+              <input type="file" id="imageFile" name="imageFile" class="form-control-file" accept="image/*">
+              <small class="form-hint">JPG, PNG, WebP up to 5MB.</small>
+            </div>
+            
+            <div class="upload-or-divider">OR</div>
+
+            <div class="upload-option">
+              <label for="imageUrl">Enter Direct Image URL</label>
+              <input type="url" id="imageUrl" name="imageUrl" value="<%= certificate.image && !certificate.image.startsWith('/uploads/') ? certificate.image : '' %>" placeholder="https://images.unsplash.com/..." class="form-control">
+              <small class="form-hint">Paste hosted credential badge, Google Drive direct link, or image URL.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-circle-check"></i> <%= isEditing ? 'Save Changes' : 'Create Certificate' %>
+          </button>
+          <a href="/admin/certificates" class="btn btn-secondary">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
